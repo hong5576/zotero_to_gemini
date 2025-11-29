@@ -166,7 +166,7 @@ def clean_html_content(file_path):
         process_shadow_dom(soup)
 
         # 2. 移除噪音
-        for tag in soup(['script', 'noscript', 'style', 'iframe', 'svg', 'meta', 'link', 'button', 'input', 'form', 'nav', 'footer', 'header']):
+        for tag in soup(['script', 'noscript', 'style', 'iframe', 'svg', 'meta', 'link', 'button', 'input', 'nav', 'footer', 'header']):
             tag.decompose()
         for comment in soup.find_all(string=lambda text: isinstance(text, Comment)):
             comment.extract()
